@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flask-plotly-sample"
+version = "1.0.0"
+description = "Flask + Plotly sample: figures built in Python, rendered by Plotly.js."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Franco Parodi" }]
+requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.0",
+    "plotly>=5.20",
+]
+
+[project.optional-dependencies]
+prod = ["gunicorn>=22"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8", "pre-commit>=3.5"]
+
+[project.urls]
+Repository = "https://github.com/francoparodi/flask_plotly_sample"
+
+[tool.setuptools]
+packages = ["plotly_sample"]
+
+[tool.setuptools.package-data]
+plotly_sample = ["templates/*.html", "static/**/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "ARG", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["plotly_sample"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
